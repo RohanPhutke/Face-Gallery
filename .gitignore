@@ -11,19 +11,20 @@ htmlcov/
 # Node / Next.js
 node_modules/
 .next/
-out/
-dist/
+/frontend/out/
+/frontend/dist/
 *.tsbuildinfo
 
 # Environment & local data
 .env
 .env.*
 !.env.example
-secrets/
+/secrets/
 backend/*.json
-data/
-storage/
-immich-data/
+/data/
+/storage/
+/backend/storage/
+/immich-data/
 
 # IDE & OS
 .vscode/
