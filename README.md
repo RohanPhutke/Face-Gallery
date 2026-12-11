@@ -93,6 +93,30 @@ npm run build
 
 ---
 
+## Deploying to Production (Vercel Frontend + Docker Backend)
+
+Because the backend relies on **Celery workers**, **Redis**, **persistent photo storage**, and **Immich** (Docker containers), deploy the frontend and backend separately:
+
+1. **Frontend on Vercel (`vercel.json`):**
+   - [vercel.json](vercel.json) is configured to build and deploy `frontend/` (or set **Root Directory** to `frontend` in Vercel Project Settings).
+   - Set Vercel environment variable:
+     - `NEXT_PUBLIC_API_URL=https://api.yourdomain.com`
+2. **Backend + Worker + Immich on a Docker/VPS host (Railway, Render, Fly.io, DigitalOcean, etc.):**
+   - Run the Docker Compose stack (excluding `frontend` if hosted on Vercel):
+     ```bash
+     docker compose up -d app-postgres app-redis immich-postgres immich-redis immich-machine-learning immich-server backend worker
+     ```
+   - Set environment variables on your backend/worker host:
+     - `CORS_ORIGINS=https://your-vercel-app.vercel.app`
+     - `JWT_SECRET_KEY=<long-random-secret>`
+     - `IMMICH_API_KEY=<immich-api-key>`
+     - `GOOGLE_SERVICE_ACCOUNT_JSON=<single-line-json>` *(generate from your downloaded key without committing it to Git)*:
+       ```powershell
+       (Get-Content .\backend\face-517314-907ed40ffb51.json -Raw | ConvertFrom-Json | ConvertTo-Json -Compress)
+       ```
+
+---
+
 ## API Endpoints Summary
 
 ### Creator Auth & Gallery Management (JWT Bearer Required)
